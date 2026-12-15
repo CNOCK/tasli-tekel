@@ -29,8 +29,18 @@ Sitedeki teknik SEO hazır. Sıralamayı asıl belirleyen adımlar ise işletme 
    ve diğer rehberlerde işletme adı, adres ve telefon bu sitedekiyle birebir aynı yazılmalı.
 5. **Bağlantılar**: Instagram/Facebook profiline ve WhatsApp Business profiline site linkini ekleyin.
 
-## Ürün listesini düzenleme
-`index.html` dosyasının sonundaki `CATALOG` listesine ürün ekleyip çıkarabilirsiniz.
+## Ayarlar
+`index.html` dosyasının sonundaki `<script>` bölümünde:
+- `CONFIG.minOrder`: minimum sipariş tutarı (TL). `minOrderOnlyDelivery: true` yapılırsa sadece adrese teslimde sorulur.
+- `CONFIG.payments`: kabul edilen ödeme şekilleri.
+- `CONFIG.districts`: adres formunda gösterilecek ilçeler (ilk sıradaki varsayılan).
+- `CATALOG`: sipariş listesindeki ürünler.
+
+Sayfadaki "Sık Sorulan Sorular" bölümü ve `<head>` içindeki JSON-LD de minimum tutar ve ödeme
+şekillerini yazar; ayarları değiştirirseniz bu metinleri de güncelleyin.
+
+Mahalle listesi [turkey-neighbourhoods](https://github.com/muratgozel/turkey-neighbourhoods)
+(MIT lisansı, PTT verisi) paketinden alınmıştır.
 
 ## Yasal not
 4733 sayılı Kanun m.8 (alkollü içki ve tütünün internet, telefon vb. yollarla tüketiciye satışı),

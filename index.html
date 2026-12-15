@@ -80,7 +80,8 @@
     "telephone": "+90 554 026 05 42",
     "contactType": "customer service",
     "availableLanguage": "Turkish"
-   }
+   },
+   "paymentAccepted": "Nakit, Kredi Kartı, Banka Kartı, Havale/EFT"
   },
   {
    "@type": "WebSite",
@@ -130,7 +131,7 @@
      "name": "Adrese teslim yapıyor musunuz?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. Teslimat bölgesi ve süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz."
+      "text": "Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. “Konumumu bul ve ekle” butonuyla konumunuzu siparişe ekleyebilirsiniz. Teslimat bölgesi ve süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz."
      }
     },
     {
@@ -139,6 +140,22 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Meşrubat, su, soda, buz, atıştırmalık, kuruyemiş, meze ve şarküteri ürünleri, dondurma, kahvaltılık ve günlük ihtiyaç ürünlerini sipariş edebilirsiniz. Listede olmayan ürünleri sipariş formundaki not alanına yazabilirsiniz. Yasal düzenlemeler gereği alkollü içki ve tütün ürünleri için internet, WhatsApp veya telefon üzerinden sipariş alınmamaktadır."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Minimum sipariş tutarı ne kadar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Minimum sipariş tutarımız 500 TL'dir."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hangi ödeme yöntemlerini kabul ediyorsunuz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nakit, kredi / banka kartı veya havale / EFT ile ödeme yapabilirsiniz. Ödeme şeklini sipariş formunda seçmeniz yeterli."
      }
     }
    ]
@@ -174,6 +191,7 @@
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
   .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
   :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:8px}
+  [hidden]{display:none!important}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   .stone{
@@ -388,6 +406,41 @@
   .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,20px);opacity:0;z-index:90;background:#2c1d19;border:1px solid #6b3a2f;color:#ffd3c9;padding:12px 18px;border-radius:12px;font-size:.9rem;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* Address / payment */
+  .field select{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 38px 0 14px;font-size:16px;color:var(--text);appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b0a696' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;transition:border-color .2s}
+  .field select:focus{outline:none;border-color:var(--accent)}
+  .field select:invalid,.field select.ph{color:var(--faint)}
+  .field select option{color:var(--text);background:var(--surface)}
+  .field .bad,.field select.bad{border-color:#d9705b}
+  .addr{border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px;margin-top:16px;background:rgba(255,255,255,.015);min-width:0}
+  .addr legend{padding:0 8px;margin-left:-4px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .addr .field:first-of-type{margin-top:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+  .row2 .field,.row3 .field{margin-top:12px}
+  .addr .field{margin-top:12px}
+  @media (max-width:420px){.cart{padding:20px 14px}.addr{padding:12px 10px 14px}.row2{grid-template-columns:1fr;gap:0}.row3{gap:8px}}
+  .loc-btn{width:100%;min-height:46px;font-size:.93rem;border-style:dashed;border-color:rgba(224,164,80,.5);color:var(--accent-2)}
+  .loc-btn svg{width:18px;height:18px}
+  .loc-status{margin-top:10px;font-size:.85rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.5}
+  .loc-status.ok{border-color:rgba(37,211,102,.4)}
+  .loc-status a{color:var(--accent-2);text-decoration:underline;text-underline-offset:2px}
+  .loc-status button{color:var(--faint);text-decoration:underline;font-size:.82rem;margin-left:4px}
+  .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .pay label{position:relative;cursor:pointer}
+  .pay input{position:absolute;opacity:0;pointer-events:none}
+  .pay span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.8rem;font-weight:500;line-height:1.2;text-align:center;color:var(--muted);transition:.15s}
+  .pay span i{font-style:normal;font-size:1.2rem}
+  .pay input:checked + span{border-color:var(--accent);background:rgba(224,164,80,.1);color:var(--text)}
+  .pay input:focus-visible + span{outline:2px solid var(--accent-2)}
+  .min-note{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(224,164,80,.08);border:1px solid rgba(224,164,80,.3);font-size:.86rem;color:var(--muted)}
+  .min-note svg{width:16px;height:16px;color:var(--accent);flex:none}
+  .min-note b{color:var(--accent-2)}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.88rem;color:var(--muted);cursor:pointer;line-height:1.45}
+  .check input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--accent)}
+  .check b{color:var(--accent-2)}
+
   /* About + FAQ */
   .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
   .about h2{font-size:clamp(1.85rem,3.6vw,2.8rem);margin-top:14px}
@@ -449,7 +502,7 @@
           </a>
         </div>
         <div class="hero-points">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Üyelik gerekmez</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Minimum sipariş 500 TL</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Doğrudan işletmeye ulaşır</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gel-al veya adrese teslim</span>
         </div>
@@ -516,6 +569,7 @@
 
         <aside class="cart" id="cart" aria-label="Sipariş özeti">
           <h3>Siparişiniz <span class="count" id="cart-count">0 ürün</span></h3>
+          <div class="min-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Minimum sipariş tutarı: <b class="js-min">500 TL</b></span></div>
           <ul class="cart-list" id="cart-list"></ul>
           <button class="clear" id="clear" type="button" hidden>Listeyi temizle</button>
 
@@ -530,14 +584,42 @@
             </div>
           </div>
 
+          <fieldset class="addr" id="addr-field">
+            <legend>Teslimat adresi</legend>
+            <button type="button" class="btn btn-ghost loc-btn" id="loc-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Konumumu bul ve ekle
+            </button>
+            <p class="loc-status" id="loc-status" role="status" aria-live="polite" hidden></p>
+            <div class="row2">
+              <label class="field"><span>İl</span><select id="a-il" autocomplete="address-level1"><option>Antalya</option></select></label>
+              <label class="field"><span>İlçe *</span><select id="a-ilce" autocomplete="address-level2"></select></label>
+            </div>
+            <label class="field"><span>Mahalle *</span><select id="a-mah"></select></label>
+            <label class="field"><span>Cadde / Sokak *</span><input id="a-sok" type="text" placeholder="Örn: 3820. Sokak" autocomplete="address-line1" enterkeyhint="next"></label>
+            <div class="row3">
+              <label class="field"><span>Bina No *</span><input id="a-no" type="text" placeholder="5" enterkeyhint="next"></label>
+              <label class="field"><span>Kat</span><input id="a-kat" type="text" placeholder="2" enterkeyhint="next"></label>
+              <label class="field"><span>Daire</span><input id="a-daire" type="text" placeholder="4" enterkeyhint="next"></label>
+            </div>
+            <label class="field"><span>Apartman / Site adı</span><input id="a-apt" type="text" placeholder="Örn: Güneş Apt." enterkeyhint="next"></label>
+            <label class="field"><span>Adres tarifi</span><textarea id="a-tarif" rows="2" placeholder="Örn: Eczanenin karşısı, mavi kapılı bina"></textarea></label>
+            <div class="error" id="addr-err"></div>
+          </fieldset>
+
           <label class="field"><span>Ad Soyad</span>
-            <input id="f-name" type="text" autocomplete="name" placeholder="Adınız" enterkeyhint="next">
+            <input id="f-name" type="text" autocomplete="name" placeholder="Adınız" enterkeyhint="done">
           </label>
 
-          <label class="field" id="addr-field"><span>Adres</span>
-            <textarea id="f-addr" rows="2" autocomplete="street-address" placeholder="Mahalle, sokak, bina no, daire no…"></textarea>
-            <span class="error" id="addr-err">Adrese teslim için lütfen adresinizi yazın.</span>
-          </label>
+          <div class="field" id="pay-field"><span>Ödeme şekli *</span>
+            <div class="pay" id="pay" role="radiogroup" aria-label="Ödeme şekli"></div>
+            <label class="field" id="change-field" hidden><span>Kaç TL ile ödeyeceksiniz? <small style="font-weight:400">(para üstü için, isteğe bağlı)</small></span>
+              <input id="f-change" type="text" inputmode="numeric" placeholder="Örn: 1000">
+            </label>
+            <div class="error" id="pay-err">Lütfen ödeme şeklini seçin.</div>
+          </div>
+
+          <label class="check" id="min-check"><input type="checkbox" id="f-min"><span>Minimum sipariş tutarının <b class="js-min">500 TL</b> olduğunu biliyorum.</span></label>
+          <div class="error" id="min-err">Lütfen minimum sipariş tutarı bilgisini onaylayın.</div>
           <div class="error" id="empty-err">Lütfen en az bir ürün seçin veya not alanına yazın.</div>
 
           <button class="btn btn-wa" id="send" type="button">
@@ -592,8 +674,10 @@
       <div class="faq">
         <details class="qa" open><summary>Taşlı Tekel nerede?</summary><p>Taşlı Tekel, Antalya'nın Kepez ilçesinde, Kültür Mahallesi 3820. Sokak No:5, Güneş Apartmanı (07090) adresindedir. Sayfadaki “Yol Tarifi Al” butonuyla Google Haritalar'dan yol tarifi alabilirsiniz.</p></details>
         <details class="qa"><summary>Taşlı Tekel'den nasıl sipariş verebilirim?</summary><p>Sipariş bölümünden ürünleri ve adetleri seçip “WhatsApp ile Siparişi Gönder” butonuna basmanız yeterli. Dilerseniz 0554 026 05 42 numaralı WhatsApp hattımıza doğrudan da yazabilirsiniz.</p></details>
-        <details class="qa"><summary>Adrese teslim yapıyor musunuz?</summary><p>Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. Teslimat bölgesi ve süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz.</p></details>
+        <details class="qa"><summary>Adrese teslim yapıyor musunuz?</summary><p>Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. “Konumumu bul ve ekle” butonuyla konumunuzu siparişe ekleyebilirsiniz. Teslimat bölgesi ve süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz.</p></details>
         <details class="qa"><summary>Hangi ürünleri sipariş edebilirim?</summary><p>Meşrubat, su, soda, buz, atıştırmalık, kuruyemiş, meze ve şarküteri ürünleri, dondurma, kahvaltılık ve günlük ihtiyaç ürünlerini sipariş edebilirsiniz. Listede olmayan ürünleri sipariş formundaki not alanına yazabilirsiniz. Yasal düzenlemeler gereği alkollü içki ve tütün ürünleri için internet, WhatsApp veya telefon üzerinden sipariş alınmamaktadır.</p></details>
+        <details class="qa"><summary>Minimum sipariş tutarı ne kadar?</summary><p>Minimum sipariş tutarımız 500 TL'dir.</p></details>
+        <details class="qa"><summary>Hangi ödeme yöntemlerini kabul ediyorsunuz?</summary><p>Nakit, kredi / banka kartı veya havale / EFT ile ödeme yapabilirsiniz. Ödeme şeklini sipariş formunda seçmeniz yeterli.</p></details>
       </div>
     </div>
   </section>
@@ -663,7 +747,7 @@
 </a>
 
 <div class="mbar" id="mbar">
-  <div><b id="mbar-count">0 ürün</b><small>Sipariş listeniz hazır</small></div>
+  <div><b id="mbar-count">0 ürün</b><small>Min. sipariş 500 TL</small></div>
   <a class="btn btn-wa" href="#cart">Siparişi Tamamla</a>
 </div>
 
@@ -680,8 +764,18 @@
    ========================================================= */
 const CONFIG = {
   whatsapp: "905540260542",          // ülke kodu ile, boşluksuz
-  greeting: "Merhaba Taşlı Tekel, sipariş vermek istiyorum."
+  greeting: "Merhaba Taşlı Tekel, sipariş vermek istiyorum.",
+  minOrder: 500,                     // TL – minimum sipariş tutarı
+  minOrderOnlyDelivery: false,       // true: sadece adrese teslimde sorulur
+  // Kabul edilen ödeme şekilleri [ikon, ad]
+  payments: [["💵","Nakit"],["💳","Kredi / Banka Kartı"],["🏦","Havale / EFT"]],
+  // Adres formunda gösterilecek ilçeler (ilk sıradaki varsayılan)
+  districts: ["Kepez","Muratpaşa","Konyaaltı","Döşemealtı","Aksu"],
+  store: { lat: 36.9040629, lng: 30.6593556 }
 };
+
+/* Antalya ilçe → mahalle listesi (kaynak: turkey-neighbourhoods, MIT lisansı, PTT verisi) */
+const MAHALLE = {"Kepez":["Ahatlı","Aktoprak","Altıayak","Altınova Düden","Altınova Orta","Altınova Sinan","Atatürk","Avni Tolunay","Ayanoğlu","Aydoğmuş","Baraj","Barış","Başköy","Beşkonaklılar","Demirel","Duacı","Duraliler","Düdenbaşı","Emek","Erenköy","Esentepe","Fabrikalar","Fatih","Fevzi Çakmak","Gazi","Gaziler","Göksu","Göçerler","Gülveren","Gündoğdu","Güneş","Habibler","Hüsnü Karakaş","Kanal","Karşıyaka","Kazım Karabekir","Kepez","Kirişçiler","Kuzeyyaka","Kültür","Kütükçü","Kızıllı","Mehmet Akif Ersoy","Menderes","Odabaşı","Santral","Sütçüler","Teomanpaşa","Ulus","Varsak Esentepe","Varsak Karşıyaka","Varsak Menderes","Yavuz Selim","Yeni","Yeni Doğan","Yeni Emek","Yeşiltepe","Yeşilyurt","Yükseliş","Zafer","Zeytinlik","Çamlıbel","Çamlıca","Çankaya","Özgürlük","Ünsal","Şafak","Şelale"],"Muratpaşa":["Altındağ","Bahçelievler","Balbey","Barbaros","Bayındır","Cumhuriyet","Demircikara","Deniz","Doğuyaka","Dutlubahçe","Elmalı","Ermenek","Etiler","Fener","Gebizli","Gençlik","Güvenlik","Güzelbağ","Güzeloba","Güzeloluk","Haşimişcan","Konuksever","Kılınçarslan","Kırcami","Kızılarık","Kızılsaray","Kızıltoprak","Kışla","Mehmetçik","Meltem","Memurevleri","Meydankavağı","Muratpaşa","Sedir","Selçuk","Sinan","Soğuksu","Tahılpazarı","Tarım","Topçular","Tuzcular","Varlık","Yenigöl","Yenigün","Yeşilbahçe","Yeşildere","Yeşilova","Yüksekalan","Yıldız","Zerdalilik","Zümrütova","Çaybaşı","Çağlayan","Üçgen","Şirinyalı"],"Konyaaltı":["Akdamlar","Akkuyu","Altınkum","Arapsuyu","Aydınlık","Aşağıkaraman","Bahtılı","Demircilik","Doyran","Doyran Dağ","Doyran Çamlıbel","Geyikbayırı","Gökdere","Gökçam","Gürsu","Hacısekililer","Hisarçandır","Hurma","Karatepe","Kuruçay","Kuşkavağı","Kır","Liman","Liman Sb","Molla Yusuf","Pınarbaşı","Sarısu","Siteler","Suiçecek","Toros","Uluç","Uncalı","Yarbaşçandır","Yeni","Zümrüt","Çakırlar","Çağlarca","Çitdibi","Öğretmenevleri","Üçoluk"],"Döşemealtı":["Ahırtaş","Akkoç","Altınkale","Aosb1kısım","Aosb2kısım","Aosb3kısım","Ayanlar","Aydınlar","Aşağıoba","Bademağacı","Bahçeyaka","Bıyıklı","Camili","Dağbeli","Dereli","Düzlerçamı","Ekşili","Ilıcaköy","Karaman","Karataş","Karaveliler","Kevşirler","Killik","Kovanlık","Kömürcüler","Nebiler","Orta","Selimiye","Tomalar","Yalınlı","Yağca","Yeniköy","Yeşilbayır","Çıplaklı","Çığlık"],"Aksu":["Alaylı","Altıntaş","Atatürk","Barbaros","Boztepe","Cihadiye","Cumhuriyet","Dumanlar","Fatih","Fettahlı","Gökdere","Güloluk","Güzelyurt","Hacıaliler","Karaçallı","Karaöz","Kayadibi","Kemerağzı","Konak","Kumköy","Kundu","Kurşunlu","Macun","Mandırlar","Murtuna","Pınarlı","Solak","Soğucaksu","Topallı","Yenidumanlar","Yeşilkaraman","Yurtpınar","Çalkaya","Çamköy","İhsaniye"]};
 
 /* ÜRÜN LİSTESİ: [ürün, boyut/çeşit]. Eklemek/çıkarmak serbest.
    YASAL UYARI: 4733 sayılı Kanun m.8 ve 4207 sayılı Kanun gereği alkollü içki
@@ -815,28 +909,120 @@ $("#q").addEventListener("input",e=>{
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter") e.target.blur()});
 $("#q-clear").onclick=()=>{$("#q").value="";query="";$("#search-box").classList.remove("has");renderTabs();renderItems();$("#q").focus()};
 
-/* Form */
+/* ===== Form ===== */
 const dlv=()=>document.querySelector('input[name="dlv"]:checked').value;
 const isDelivery=()=>dlv().startsWith("Adrese");
-const syncAddr=()=>{$("#addr-field").style.display=isDelivery()?"":"none";$("#addr-err").classList.remove("show")};
-$$('input[name="dlv"]').forEach(r=>r.addEventListener("change",()=>{syncAddr();store.set("tt_dlv",dlv())}));
-const savedDlv=store.get("tt_dlv",null); if(savedDlv) $$('input[name="dlv"]').forEach(r=>r.checked=r.value===savedDlv); syncAddr();
-[["#f-name","tt_name"],["#f-addr","tt_addr"]].forEach(([s,k])=>{const el=$(s);el.value=store.get(k,"");el.addEventListener("input",()=>{store.set(k,el.value);$("#addr-err").classList.remove("show")})});
+const minApplies=()=>!CONFIG.minOrderOnlyDelivery||isDelivery();
+const syncDlv=()=>{
+  $("#addr-field").hidden=!isDelivery(); $("#addr-err").classList.remove("show");
+  $("#min-check").hidden=!minApplies(); $("#min-err").classList.remove("show");
+};
+$$('input[name="dlv"]').forEach(r=>r.addEventListener("change",()=>{syncDlv();store.set("tt_dlv",dlv())}));
+const savedDlv=store.get("tt_dlv",null); if(savedDlv) $$('input[name="dlv"]').forEach(r=>r.checked=r.value===savedDlv);
+$$(".js-min").forEach(el=>el.textContent=`${CONFIG.minOrder} TL`);
+
+/* Adres: İl → İlçe → Mahalle */
+const A=store.get("tt_adres",{});
+const F={ilce:$("#a-ilce"),mah:$("#a-mah"),sok:$("#a-sok"),no:$("#a-no"),kat:$("#a-kat"),daire:$("#a-daire"),apt:$("#a-apt"),tarif:$("#a-tarif")};
+const sortTR=a=>[...a].sort((x,y)=>x.localeCompare(y,"tr"));
+F.ilce.innerHTML=CONFIG.districts.filter(d=>MAHALLE[d]).map(d=>`<option>${esc(d)}</option>`).join("");
+function fillMah(sel){
+  const list=sortTR(MAHALLE[F.ilce.value]||[]);
+  F.mah.innerHTML=`<option value="">Mahalle seçin</option>`+list.map(m=>`<option value="${esc(m)}">${esc(m)} Mah.</option>`).join("");
+  F.mah.value=list.includes(sel)?sel:""; F.mah.classList.toggle("ph",!F.mah.value);
+}
+if(A.ilce&&MAHALLE[A.ilce]) F.ilce.value=A.ilce;
+fillMah(A.mah);
+["sok","no","kat","daire","apt","tarif"].forEach(k=>F[k].value=A[k]||"");
+const saveAddr=()=>{const o={};Object.entries(F).forEach(([k,el])=>o[k]=el.value);store.set("tt_adres",o)};
+F.ilce.addEventListener("change",()=>{fillMah("");saveAddr()});
+F.mah.addEventListener("change",()=>{F.mah.classList.toggle("ph",!F.mah.value);saveAddr()});
+Object.values(F).forEach(el=>el.addEventListener("input",()=>{el.classList.remove("bad");$("#addr-err").classList.remove("show");saveAddr()}));
+F.mah.addEventListener("change",()=>F.mah.classList.remove("bad"));
+
+/* Konum */
+let geo=store.get("tt_geo",null);
+const mapLink=g=>`https://maps.google.com/?q=${g.lat},${g.lng}`;
+function distKm(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function locMsg(html,ok){const el=$("#loc-status");el.hidden=false;el.innerHTML=html;el.classList.toggle("ok",!!ok)}
+function showGeo(extra=""){
+  if(!geo){$("#loc-status").hidden=true;return}
+  const d=distKm(geo,CONFIG.store), ds=d<1?`${Math.round(d*1000)} m`:`${d.toFixed(1).replace(".",",")} km`;
+  locMsg(`✅ Konumunuz siparişe eklendi (±${geo.acc} m) · Mağazamıza yaklaşık <b>${ds}</b> · <a href="${mapLink(geo)}" target="_blank" rel="noopener">Haritada gör</a><button type="button" id="loc-rm">Kaldır</button>${extra?`<br>${extra}`:""}`,true);
+  $("#loc-rm").onclick=()=>{geo=null;store.set("tt_geo",null);showGeo()};
+}
+showGeo();
+const nrm=s=>norm(String(s||"")).replace(/\b(mahallesi|mahalle|mah\.?)\b/g,"").replace(/[^a-z0-9]+/g," ").trim();
+async function reverseFill(g){
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),8000);
+  const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${g.lat}&lon=${g.lng}&zoom=18&addressdetails=1&accept-language=tr`,{signal:ctl.signal});
+  clearTimeout(t); if(!r.ok) return "";
+  const a=(await r.json()).address||{}; const filled=[];
+  const ilce=CONFIG.districts.find(d=>[a.county,a.city_district,a.town,a.city,a.municipality,a.district].some(v=>v&&nrm(v)===nrm(d)));
+  if(ilce&&MAHALLE[ilce]){ if(F.ilce.value!==ilce){F.ilce.value=ilce;fillMah("")} filled.push("ilçe");
+    const m=(MAHALLE[ilce]).find(m=>[a.suburb,a.quarter,a.neighbourhood,a.village,a.hamlet].some(v=>v&&nrm(v)===nrm(m)));
+    if(m){fillMah(m);filled.push("mahalle")} }
+  if(a.road&&!F.sok.value){F.sok.value=a.road;filled.push("sokak")}
+  if(a.house_number&&!F.no.value){F.no.value=a.house_number;filled.push("bina no")}
+  saveAddr();
+  return filled.length?`ℹ️ ${filled.join(", ")} konumunuza göre dolduruldu, lütfen kontrol edin.`:"";
+}
+$("#loc-btn").onclick=()=>{
+  if(!("geolocation" in navigator)){locMsg("Tarayıcınız konum özelliğini desteklemiyor. Adresinizi aşağıdan seçebilirsiniz.");return}
+  locMsg("📡 Konumunuz alınıyor… (tarayıcı izin isterse “İzin ver”e dokunun)");
+  navigator.geolocation.getCurrentPosition(async p=>{
+    geo={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)};
+    store.set("tt_geo",geo); showGeo("Adres bilgileri aranıyor…");
+    let info=""; try{info=await reverseFill(geo)}catch{} showGeo(info);
+  },err=>locMsg(err.code===1?"Konum izni verilmedi. Adresinizi aşağıdan seçerek yazabilirsiniz.":"Konum alınamadı. Lütfen tekrar deneyin veya adresinizi aşağıdan seçin."),
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+};
+
+/* Ödeme */
+$("#pay").innerHTML=CONFIG.payments.map(([ic,n])=>`<label><input type="radio" name="pay" value="${esc(n)}"><span><i aria-hidden="true">${ic}</i>${esc(n)}</span></label>`).join("");
+const payVal=()=>document.querySelector('input[name="pay"]:checked')?.value||"";
+const syncPay=()=>{$("#change-field").hidden=payVal()!=="Nakit";$("#pay-err").classList.remove("show")};
+$$('input[name="pay"]').forEach(r=>{r.checked=r.value===store.get("tt_pay","");r.addEventListener("change",()=>{store.set("tt_pay",payVal());syncPay()})});
+syncPay();
+$("#f-min").addEventListener("change",()=>$("#min-err").classList.remove("show"));
+
+$("#f-name").value=store.get("tt_name","");
+$("#f-name").addEventListener("input",()=>store.set("tt_name",$("#f-name").value));
 $("#f-note").addEventListener("input",()=>$("#empty-err").classList.remove("show"));
+syncDlv();
 
 /* Sepet görünürken mobil alt çubuğu gizle */
 if("IntersectionObserver" in window) new IntersectionObserver(([e])=>$("#mbar").classList.toggle("away",e.isIntersecting),{threshold:.05}).observe($("#cart"));
 
+function fail(el,errId,msg){const e=$(errId);if(msg)e.textContent=msg;e.classList.add("show");el.classList?.add("bad");el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>el.focus({preventScroll:true}),300);return false}
+
 $("#send").onclick=()=>{
-  const note=$("#f-note").value.trim(), name=$("#f-name").value.trim(), addr=$("#f-addr").value.trim();
+  const note=$("#f-note").value.trim(), name=$("#f-name").value.trim();
   if(!cart.size && !note){$("#empty-err").classList.add("show");toast("Lütfen en az bir ürün seçin.");return}
-  if(isDelivery() && !addr){$("#addr-err").classList.add("show");$("#f-addr").focus();return}
+  const v=Object.fromEntries(Object.entries(F).map(([k,el])=>[k,el.value.trim()]));
+  if(isDelivery()){
+    if(!v.mah) return fail(F.mah,"#addr-err","Lütfen mahallenizi seçin.");
+    if(!v.sok) return fail(F.sok,"#addr-err","Lütfen cadde / sokak bilgisini yazın.");
+    if(!v.no)  return fail(F.no,"#addr-err","Lütfen bina numarasını yazın.");
+  }
+  if(!payVal()) return fail($("#pay"),"#pay-err");
+  if(minApplies() && !$("#f-min").checked) return fail($("#f-min"),"#min-err");
+
   const L=[CONFIG.greeting,""];
-  if(cart.size){L.push("🛒 *Sipariş*");cart.forEach((v,id)=>L.push(`• ${v.qty} x ${label(BYID.get(id))}${v.pref?` – ${v.pref}`:""}`));L.push("")}
+  if(cart.size){L.push("🛒 *Sipariş*");cart.forEach((val,id)=>L.push(`• ${val.qty} x ${label(BYID.get(id))}${val.pref?` – ${val.pref}`:""}`));L.push("")}
   if(note) L.push("📝 *Ek ürünler / Not*",note,"");
   L.push(`🚚 *Teslimat:* ${dlv()}`);
+  if(isDelivery()){
+    const line=[`${v.mah} Mah.`,v.sok,`No: ${v.no}`,v.apt,v.kat&&`Kat: ${v.kat}`,v.daire&&`Daire: ${v.daire}`].filter(Boolean).join(", ");
+    L.push("📍 *Adres:*",line,`${v.ilce} / Antalya`);
+    if(v.tarif) L.push(`Tarif: ${v.tarif}`);
+    if(geo) L.push(`🗺️ *Konum:* ${mapLink(geo)}`);
+  }
+  const ch=$("#f-change").value.replace(/[^\d]/g,"");
+  L.push(`💳 *Ödeme:* ${payVal()}${payVal()==="Nakit"&&ch?` (${ch} TL ile ödenecek, para üstü)`:""}`);
   if(name) L.push(`👤 *Ad:* ${name}`);
-  if(isDelivery()) L.push(`📍 *Adres:* ${addr}`);
+  if(minApplies()) L.push("",`✔️ Minimum sipariş tutarı (${CONFIG.minOrder} TL) bilgim var.`);
   openWA(L.join("\n"));
 };
 
