@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cnock.github.io/tasli-tekel/sitemap.xml
