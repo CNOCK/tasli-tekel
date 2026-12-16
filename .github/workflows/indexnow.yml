@@ -1,0 +1,24 @@
+name: IndexNow bildirimi (Bing, Yandex)
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "sitemap.xml"]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: GitHub Pages yayınını bekle
+        run: sleep 120
+      - name: IndexNow'a bildir
+        run: |
+          curl -sS -w "\nHTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "cnock.github.io",
+              "key": "da0b70a0047b1df2dba85634063130db",
+              "keyLocation": "https://cnock.github.io/tasli-tekel/da0b70a0047b1df2dba85634063130db.txt",
+              "urlList": ["https://cnock.github.io/tasli-tekel/"]
+            }'
