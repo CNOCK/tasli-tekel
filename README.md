@@ -33,7 +33,7 @@ Sitedeki teknik SEO hazır. Sıralamayı asıl belirleyen adımlar ise işletme 
 `index.html` dosyasının sonundaki `<script>` bölümünde:
 - `CONFIG.minOrder`: minimum sipariş tutarı (TL). `minOrderOnlyDelivery: true` yapılırsa sadece adrese teslimde sorulur.
 - `CONFIG.payments`: kabul edilen ödeme şekilleri.
-- `CONFIG.districts`: adres formunda gösterilecek ilçeler (ilk sıradaki varsayılan).
+- `CONFIG.districts`: adrese teslim yapılan ilçeler (şu an yalnızca Kepez). Başka ilçe eklenecekse mahalle listesi de `MAHALLE` içine eklenmelidir.
 - `CATALOG`: sipariş listesindeki ürünler.
 
 Sayfadaki "Sık Sorulan Sorular" bölümü ve `<head>` içindeki JSON-LD de minimum tutar ve ödeme

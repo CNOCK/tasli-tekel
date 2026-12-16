@@ -131,7 +131,7 @@
      "name": "Adrese teslim yapıyor musunuz?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. “Konumumu bul ve ekle” butonuyla konumunuzu siparişe ekleyebilirsiniz. Teslimat bölgesi ve süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz."
+      "text": "Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. “Konumumu bul ve ekle” butonuyla konumunuzu siparişe ekleyebilirsiniz. Adrese teslim yalnızca Kepez ilçesi içinde yapılır; teslimat süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz."
      }
     },
     {
@@ -421,6 +421,8 @@
   .row2 .field,.row3 .field{margin-top:12px}
   .addr .field{margin-top:12px}
   @media (max-width:420px){.cart{padding:20px 14px}.addr{padding:12px 10px 14px}.row2{grid-template-columns:1fr;gap:0}.row3{gap:8px}}
+  .area-note{font-size:.84rem;color:var(--muted);margin:2px 0 12px}
+  .area-note b{color:var(--accent-2)}
   .loc-btn{width:100%;min-height:46px;font-size:.93rem;border-style:dashed;border-color:rgba(224,164,80,.5);color:var(--accent-2)}
   .loc-btn svg{width:18px;height:18px}
   .loc-status{margin-top:10px;font-size:.85rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.5}
@@ -504,7 +506,7 @@
         <div class="hero-points">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Minimum sipariş 500 TL</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Doğrudan işletmeye ulaşır</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gel-al veya adrese teslim</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gel-al veya Kepez içi adrese teslim</span>
         </div>
       </div>
 
@@ -586,6 +588,7 @@
 
           <fieldset class="addr" id="addr-field">
             <legend>Teslimat adresi</legend>
+            <p class="area-note">Adrese teslim yalnızca <b>Kepez</b> ilçesi içinde yapılmaktadır.</p>
             <button type="button" class="btn btn-ghost loc-btn" id="loc-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Konumumu bul ve ekle
             </button>
@@ -674,7 +677,7 @@
       <div class="faq">
         <details class="qa" open><summary>Taşlı Tekel nerede?</summary><p>Taşlı Tekel, Antalya'nın Kepez ilçesinde, Kültür Mahallesi 3820. Sokak No:5, Güneş Apartmanı (07090) adresindedir. Sayfadaki “Yol Tarifi Al” butonuyla Google Haritalar'dan yol tarifi alabilirsiniz.</p></details>
         <details class="qa"><summary>Taşlı Tekel'den nasıl sipariş verebilirim?</summary><p>Sipariş bölümünden ürünleri ve adetleri seçip “WhatsApp ile Siparişi Gönder” butonuna basmanız yeterli. Dilerseniz 0554 026 05 42 numaralı WhatsApp hattımıza doğrudan da yazabilirsiniz.</p></details>
-        <details class="qa"><summary>Adrese teslim yapıyor musunuz?</summary><p>Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. “Konumumu bul ve ekle” butonuyla konumunuzu siparişe ekleyebilirsiniz. Teslimat bölgesi ve süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz.</p></details>
+        <details class="qa"><summary>Adrese teslim yapıyor musunuz?</summary><p>Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. “Konumumu bul ve ekle” butonuyla konumunuzu siparişe ekleyebilirsiniz. Adrese teslim yalnızca Kepez ilçesi içinde yapılır; teslimat süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz.</p></details>
         <details class="qa"><summary>Hangi ürünleri sipariş edebilirim?</summary><p>Meşrubat, su, soda, buz, atıştırmalık, kuruyemiş, meze ve şarküteri ürünleri, dondurma, kahvaltılık ve günlük ihtiyaç ürünlerini sipariş edebilirsiniz. Listede olmayan ürünleri sipariş formundaki not alanına yazabilirsiniz. Yasal düzenlemeler gereği alkollü içki ve tütün ürünleri için internet, WhatsApp veya telefon üzerinden sipariş alınmamaktadır.</p></details>
         <details class="qa"><summary>Minimum sipariş tutarı ne kadar?</summary><p>Minimum sipariş tutarımız 500 TL'dir.</p></details>
         <details class="qa"><summary>Hangi ödeme yöntemlerini kabul ediyorsunuz?</summary><p>Nakit, kredi / banka kartı veya havale / EFT ile ödeme yapabilirsiniz. Ödeme şeklini sipariş formunda seçmeniz yeterli.</p></details>
@@ -769,13 +772,13 @@ const CONFIG = {
   minOrderOnlyDelivery: false,       // true: sadece adrese teslimde sorulur
   // Kabul edilen ödeme şekilleri [ikon, ad]
   payments: [["💵","Nakit"],["💳","Kredi / Banka Kartı"],["🏦","Havale / EFT"]],
-  // Adres formunda gösterilecek ilçeler (ilk sıradaki varsayılan)
-  districts: ["Kepez","Muratpaşa","Konyaaltı","Döşemealtı","Aksu"],
+  // Adrese teslim yapılan ilçeler
+  districts: ["Kepez"],
   store: { lat: 36.9040629, lng: 30.6593556 }
 };
 
-/* Antalya ilçe → mahalle listesi (kaynak: turkey-neighbourhoods, MIT lisansı, PTT verisi) */
-const MAHALLE = {"Kepez":["Ahatlı","Aktoprak","Altıayak","Altınova Düden","Altınova Orta","Altınova Sinan","Atatürk","Avni Tolunay","Ayanoğlu","Aydoğmuş","Baraj","Barış","Başköy","Beşkonaklılar","Demirel","Duacı","Duraliler","Düdenbaşı","Emek","Erenköy","Esentepe","Fabrikalar","Fatih","Fevzi Çakmak","Gazi","Gaziler","Göksu","Göçerler","Gülveren","Gündoğdu","Güneş","Habibler","Hüsnü Karakaş","Kanal","Karşıyaka","Kazım Karabekir","Kepez","Kirişçiler","Kuzeyyaka","Kültür","Kütükçü","Kızıllı","Mehmet Akif Ersoy","Menderes","Odabaşı","Santral","Sütçüler","Teomanpaşa","Ulus","Varsak Esentepe","Varsak Karşıyaka","Varsak Menderes","Yavuz Selim","Yeni","Yeni Doğan","Yeni Emek","Yeşiltepe","Yeşilyurt","Yükseliş","Zafer","Zeytinlik","Çamlıbel","Çamlıca","Çankaya","Özgürlük","Ünsal","Şafak","Şelale"],"Muratpaşa":["Altındağ","Bahçelievler","Balbey","Barbaros","Bayındır","Cumhuriyet","Demircikara","Deniz","Doğuyaka","Dutlubahçe","Elmalı","Ermenek","Etiler","Fener","Gebizli","Gençlik","Güvenlik","Güzelbağ","Güzeloba","Güzeloluk","Haşimişcan","Konuksever","Kılınçarslan","Kırcami","Kızılarık","Kızılsaray","Kızıltoprak","Kışla","Mehmetçik","Meltem","Memurevleri","Meydankavağı","Muratpaşa","Sedir","Selçuk","Sinan","Soğuksu","Tahılpazarı","Tarım","Topçular","Tuzcular","Varlık","Yenigöl","Yenigün","Yeşilbahçe","Yeşildere","Yeşilova","Yüksekalan","Yıldız","Zerdalilik","Zümrütova","Çaybaşı","Çağlayan","Üçgen","Şirinyalı"],"Konyaaltı":["Akdamlar","Akkuyu","Altınkum","Arapsuyu","Aydınlık","Aşağıkaraman","Bahtılı","Demircilik","Doyran","Doyran Dağ","Doyran Çamlıbel","Geyikbayırı","Gökdere","Gökçam","Gürsu","Hacısekililer","Hisarçandır","Hurma","Karatepe","Kuruçay","Kuşkavağı","Kır","Liman","Liman Sb","Molla Yusuf","Pınarbaşı","Sarısu","Siteler","Suiçecek","Toros","Uluç","Uncalı","Yarbaşçandır","Yeni","Zümrüt","Çakırlar","Çağlarca","Çitdibi","Öğretmenevleri","Üçoluk"],"Döşemealtı":["Ahırtaş","Akkoç","Altınkale","Aosb1kısım","Aosb2kısım","Aosb3kısım","Ayanlar","Aydınlar","Aşağıoba","Bademağacı","Bahçeyaka","Bıyıklı","Camili","Dağbeli","Dereli","Düzlerçamı","Ekşili","Ilıcaköy","Karaman","Karataş","Karaveliler","Kevşirler","Killik","Kovanlık","Kömürcüler","Nebiler","Orta","Selimiye","Tomalar","Yalınlı","Yağca","Yeniköy","Yeşilbayır","Çıplaklı","Çığlık"],"Aksu":["Alaylı","Altıntaş","Atatürk","Barbaros","Boztepe","Cihadiye","Cumhuriyet","Dumanlar","Fatih","Fettahlı","Gökdere","Güloluk","Güzelyurt","Hacıaliler","Karaçallı","Karaöz","Kayadibi","Kemerağzı","Konak","Kumköy","Kundu","Kurşunlu","Macun","Mandırlar","Murtuna","Pınarlı","Solak","Soğucaksu","Topallı","Yenidumanlar","Yeşilkaraman","Yurtpınar","Çalkaya","Çamköy","İhsaniye"]};
+/* Kepez mahalle listesi (kaynak: turkey-neighbourhoods, MIT lisansı, PTT verisi) */
+const MAHALLE = {"Kepez":["Ahatlı","Aktoprak","Altıayak","Altınova Düden","Altınova Orta","Altınova Sinan","Atatürk","Avni Tolunay","Ayanoğlu","Aydoğmuş","Baraj","Barış","Başköy","Beşkonaklılar","Demirel","Duacı","Duraliler","Düdenbaşı","Emek","Erenköy","Esentepe","Fabrikalar","Fatih","Fevzi Çakmak","Gazi","Gaziler","Göksu","Göçerler","Gülveren","Gündoğdu","Güneş","Habibler","Hüsnü Karakaş","Kanal","Karşıyaka","Kazım Karabekir","Kepez","Kirişçiler","Kuzeyyaka","Kültür","Kütükçü","Kızıllı","Mehmet Akif Ersoy","Menderes","Odabaşı","Santral","Sütçüler","Teomanpaşa","Ulus","Varsak Esentepe","Varsak Karşıyaka","Varsak Menderes","Yavuz Selim","Yeni","Yeni Doğan","Yeni Emek","Yeşiltepe","Yeşilyurt","Yükseliş","Zafer","Zeytinlik","Çamlıbel","Çamlıca","Çankaya","Özgürlük","Ünsal","Şafak","Şelale"]};
 
 /* ÜRÜN LİSTESİ: [ürün, boyut/çeşit]. Eklemek/çıkarmak serbest.
    YASAL UYARI: 4733 sayılı Kanun m.8 ve 4207 sayılı Kanun gereği alkollü içki
@@ -959,7 +962,9 @@ async function reverseFill(g){
   const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${g.lat}&lon=${g.lng}&zoom=18&addressdetails=1&accept-language=tr`,{signal:ctl.signal});
   clearTimeout(t); if(!r.ok) return "";
   const a=(await r.json()).address||{}; const filled=[];
-  const ilce=CONFIG.districts.find(d=>[a.county,a.city_district,a.town,a.city,a.municipality,a.district].some(v=>v&&nrm(v)===nrm(d)));
+  const dFields=[a.county,a.city_district,a.town,a.city,a.municipality,a.district].filter(Boolean);
+  const ilce=CONFIG.districts.find(d=>dFields.some(v=>nrm(v)===nrm(d)));
+  if(!ilce&&dFields.length) return `⚠️ Konumunuz ${esc(CONFIG.districts.join(", "))} dışında görünüyor. Adrese teslim yalnızca ${esc(CONFIG.districts.join(", "))} içinde yapılmaktadır; dilerseniz “Gel-al” seçeneğini kullanabilirsiniz.`;
   if(ilce&&MAHALLE[ilce]){ if(F.ilce.value!==ilce){F.ilce.value=ilce;fillMah("")} filled.push("ilçe");
     const m=(MAHALLE[ilce]).find(m=>[a.suburb,a.quarter,a.neighbourhood,a.village,a.hamlet].some(v=>v&&nrm(v)===nrm(m)));
     if(m){fillMah(m);filled.push("mahalle")} }
