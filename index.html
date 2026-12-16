@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Taşlı Tekel | Kepez Kültür Mahallesi Tekel – Antalya</title>
-<meta name="description" content="Taşlı Tekel: Kepez Kültür Mahallesi tekel, 3820. Sk. No:5 Antalya. İçecek, buz, atıştırmalık ve günlük ihtiyaçlar. WhatsApp sipariş: 0554 026 05 42.">
+<title>Kültür Mahallesi Tekel | Taşlı Tekel – Kepez, Antalya</title>
+<meta name="description" content="Kültür Mahallesi tekel: Taşlı Tekel, 3820. Sk. No:5 Kepez/Antalya. İçecek, buz, çerez ve günlük ihtiyaçlar. WhatsApp ile sipariş: 0554 026 05 42.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://cnock.github.io/tasli-tekel/">
 <meta name="theme-color" content="#12110f">
@@ -17,14 +17,14 @@
 <meta property="og:site_name" content="Taşlı Tekel">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://cnock.github.io/tasli-tekel/">
-<meta property="og:title" content="Taşlı Tekel | Kepez Kültür Mahallesi Tekel">
+<meta property="og:title" content="Kültür Mahallesi Tekel | Taşlı Tekel – Kepez">
 <meta property="og:description" content="Kültür Mahallesi'nin tekeli. Siparişiniz bir mesaj uzağınızda – WhatsApp: 0554 026 05 42">
 <meta property="og:image" content="https://cnock.github.io/tasli-tekel/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Taşlı Tekel – Kepez Kültür Mahallesi, Antalya">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Taşlı Tekel | Kepez Kültür Mahallesi Tekel">
+<meta name="twitter:title" content="Kültür Mahallesi Tekel | Taşlı Tekel – Kepez">
 <meta name="twitter:description" content="Kültür Mahallesi'nin tekeli. WhatsApp ile kolay sipariş.">
 <meta name="twitter:image" content="https://cnock.github.io/tasli-tekel/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -97,7 +97,7 @@
    "@type": "WebPage",
    "@id": "https://cnock.github.io/tasli-tekel/#sayfa",
    "url": "https://cnock.github.io/tasli-tekel/",
-   "name": "Taşlı Tekel | Kepez Kültür Mahallesi Tekel – Antalya",
+   "name": "Kültür Mahallesi Tekel | Taşlı Tekel – Kepez, Antalya",
    "isPartOf": {
     "@id": "https://cnock.github.io/tasli-tekel/#site"
    },
@@ -443,6 +443,15 @@
   .check input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--accent)}
   .check b{color:var(--accent-2)}
 
+  .mahs{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+  .mahs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:600}
+  .mahs summary::-webkit-details-marker{display:none}
+  .mahs summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(224,164,80,.12);color:var(--accent);font-size:1.2rem;transition:transform .2s}
+  .mahs[open] summary::after{transform:rotate(45deg)}
+  .mahs ul{list-style:none;columns:4 180px;column-gap:24px;padding:4px 0 20px;color:var(--muted);font-size:.92rem}
+  .mahs li{padding:3px 0;break-inside:avoid}
+  .mahs li::after{content:" Mah."}
+
   /* About + FAQ */
   .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
   .about h2{font-size:clamp(1.85rem,3.6vw,2.8rem);margin-top:14px}
@@ -475,6 +484,7 @@
       <a href="#nasil">Nasıl Çalışır</a>
       <a href="#siparis">Sipariş</a>
       <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#bolge">Teslimat Bölgesi</a>
       <a href="#iletisim">İletişim</a>
     </nav>
     <div class="nav-actions">
@@ -493,7 +503,7 @@
   <section class="hero stone" style="padding:0">
     <div class="wrap hero-grid">
       <div>
-        <h1><span class="eyebrow h1-kicker">Taşlı Tekel · Kültür Mahallesi Tekel, Kepez / Antalya</span>Siparişiniz bir <em>mesaj</em> uzağınızda.</h1>
+        <h1><span class="eyebrow h1-kicker">Kültür Mahallesi Tekel · Taşlı Tekel · Kepez / Antalya</span>Siparişiniz bir <em>mesaj</em> uzağınızda.</h1>
         <p class="lead">Kepez Kültür Mahallesi'nin tekeli Taşlı Tekel'de içeceklerden buza, atıştırmalıktan mezeye ve günlük ihtiyaçlarınıza kadar aradığınız her şey var. Listenizi hazırlayın, WhatsApp'tan gönderin; gerisini biz halledelim.</p>
         <div class="hero-cta">
           <a class="btn btn-wa js-wa" href="https://wa.me/905540260542?text=Merhaba%20Ta%C5%9Fl%C4%B1%20Tekel%2C%20sipari%C5%9F%20vermek%20istiyorum.">
@@ -659,11 +669,26 @@
       </div>
       <div class="about-text">
         <p><strong>Taşlı Tekel</strong>, Antalya'nın Kepez ilçesine bağlı <strong>Kültür Mahallesi</strong>'nde, 3820. Sokak No:5 Güneş Apartmanı'nda hizmet veren bir mahalle tekelidir. Kültür Mahallesi ve çevresinde oturanların soğuk içecek, su, buz, atıştırmalık ve günlük ihtiyaçlarına hızlıca ulaşabilmesi için çalışıyoruz.</p>
-        <p>Kepez'de tekel arıyorsanız uğrayabilir ya da siparişinizi <a href="https://wa.me/905540260542?text=Merhaba%20Ta%C5%9Fl%C4%B1%20Tekel%2C%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">WhatsApp</a> üzerinden iletebilirsiniz. Ürün yelpazemizde meşrubat, maden suyu ve soda, buz, cips ve çerez, kuruyemiş, meze ve şarküteri ürünleri, dondurma, kahvaltılık ürünler ile peçete, pil, çakmak ve mangal kömürü gibi günlük ihtiyaçlar bulunur.</p>
+        <p>Kültür Mahallesi'nde ya da Kepez'de tekel arıyorsanız uğrayabilir veya siparişinizi <a href="https://wa.me/905540260542?text=Merhaba%20Ta%C5%9Fl%C4%B1%20Tekel%2C%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener">WhatsApp</a> üzerinden iletebilirsiniz. Ürün yelpazemizde meşrubat, maden suyu ve soda, buz, cips ve çerez, kuruyemiş, meze ve şarküteri ürünleri, dondurma, kahvaltılık ürünler ile peçete, pil, çakmak ve mangal kömürü gibi günlük ihtiyaçlar bulunur.</p>
         <ul class="tags" aria-label="Öne çıkanlar">
           <li>Kültür Mahallesi tekel</li><li>Kepez tekel</li><li>WhatsApp sipariş</li><li>Gel-al</li><li>Adrese teslim</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== TESLİMAT BÖLGESİ ===== -->
+  <section id="bolge" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Teslimat Bölgesi</span>
+        <h2>Kepez'de adrese teslim</h2>
+        <p>Mağazamız Kültür Mahallesi'nde; adrese teslimi Kepez ilçesi içinde yapıyoruz. Teslimat süresi mesafeye göre değişir ve WhatsApp üzerinden teyit edilir.</p>
+      </div>
+      <details class="mahs">
+        <summary>Kepez'de teslimat yaptığımız mahalleler (68)</summary>
+        <ul><li>Ahatlı</li><li>Aktoprak</li><li>Altıayak</li><li>Altınova Düden</li><li>Altınova Orta</li><li>Altınova Sinan</li><li>Atatürk</li><li>Avni Tolunay</li><li>Ayanoğlu</li><li>Aydoğmuş</li><li>Baraj</li><li>Barış</li><li>Başköy</li><li>Beşkonaklılar</li><li>Çamlıbel</li><li>Çamlıca</li><li>Çankaya</li><li>Demirel</li><li>Duacı</li><li>Duraliler</li><li>Düdenbaşı</li><li>Emek</li><li>Erenköy</li><li>Esentepe</li><li>Fabrikalar</li><li>Fatih</li><li>Fevzi Çakmak</li><li>Gazi</li><li>Gaziler</li><li>Göçerler</li><li>Göksu</li><li>Gülveren</li><li>Gündoğdu</li><li>Güneş</li><li>Habibler</li><li>Hüsnü Karakaş</li><li>Kanal</li><li>Karşıyaka</li><li>Kazım Karabekir</li><li>Kepez</li><li>Kızıllı</li><li>Kirişçiler</li><li>Kuzeyyaka</li><li>Kültür</li><li>Kütükçü</li><li>Mehmet Akif Ersoy</li><li>Menderes</li><li>Odabaşı</li><li>Özgürlük</li><li>Santral</li><li>Sütçüler</li><li>Şafak</li><li>Şelale</li><li>Teomanpaşa</li><li>Ulus</li><li>Ünsal</li><li>Varsak Esentepe</li><li>Varsak Karşıyaka</li><li>Varsak Menderes</li><li>Yavuz Selim</li><li>Yeni</li><li>Yeni Doğan</li><li>Yeni Emek</li><li>Yeşiltepe</li><li>Yeşilyurt</li><li>Yükseliş</li><li>Zafer</li><li>Zeytinlik</li></ul>
+      </details>
     </div>
   </section>
 

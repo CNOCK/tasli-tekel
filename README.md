@@ -1,5 +1,7 @@
 # Taşlı Tekel – Web Sitesi
 
+**Canlı site:** https://cnock.github.io/tasli-tekel/ · Kültür Mahallesi Tekel, Kepez / Antalya · WhatsApp: 0554 026 05 42
+
 Kepez Kültür Mahallesi (Antalya) için tek sayfalık, WhatsApp üzerinden sipariş alan web sitesi.
 Kurulum ya da derleme gerektirmez; GitHub Pages ile doğrudan yayınlanır.
 
