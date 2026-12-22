@@ -148,7 +148,7 @@
      "name": "Minimum sipariş tutarı ne kadar?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Minimum sipariş tutarımız 500 TL'dir."
+      "text": "Minimum sipariş tutarımız 1000 TL'dir."
      }
     },
     {
@@ -519,7 +519,7 @@
           </a>
         </div>
         <div class="hero-points">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Minimum sipariş 500 TL</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Minimum sipariş 1000 TL</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Doğrudan işletmeye ulaşır</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gel-al veya Kepez içi adrese teslim</span>
         </div>
@@ -586,7 +586,7 @@
 
         <aside class="cart" id="cart" aria-label="Sipariş özeti">
           <h3>Siparişiniz <span class="count" id="cart-count">0 ürün</span></h3>
-          <div class="min-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Minimum sipariş tutarı: <b class="js-min">500 TL</b></span></div>
+          <div class="min-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Minimum sipariş tutarı: <b class="js-min">1000 TL</b></span></div>
           <ul class="cart-list" id="cart-list"></ul>
           <button class="clear" id="clear" type="button" hidden>Listeyi temizle</button>
 
@@ -631,12 +631,12 @@
           <div class="field" id="pay-field"><span>Ödeme şekli *</span>
             <div class="pay" id="pay" role="radiogroup" aria-label="Ödeme şekli"></div>
             <label class="field" id="change-field" hidden><span>Kaç TL ile ödeyeceksiniz? <small style="font-weight:400">(para üstü için, isteğe bağlı)</small></span>
-              <input id="f-change" type="text" inputmode="numeric" placeholder="Örn: 1000">
+              <input id="f-change" type="text" inputmode="numeric" placeholder="Örn: 1500">
             </label>
             <div class="error" id="pay-err">Lütfen ödeme şeklini seçin.</div>
           </div>
 
-          <label class="check" id="min-check"><input type="checkbox" id="f-min"><span>Minimum sipariş tutarının <b class="js-min">500 TL</b> olduğunu biliyorum.</span></label>
+          <label class="check" id="min-check"><input type="checkbox" id="f-min"><span>Minimum sipariş tutarının <b class="js-min">1000 TL</b> olduğunu biliyorum.</span></label>
           <div class="error" id="min-err">Lütfen minimum sipariş tutarı bilgisini onaylayın.</div>
           <div class="error" id="empty-err">Lütfen en az bir ürün seçin veya not alanına yazın.</div>
 
@@ -709,7 +709,7 @@
         <details class="qa"><summary>Taşlı Tekel'den nasıl sipariş verebilirim?</summary><p>Sipariş bölümünden ürünleri ve adetleri seçip “WhatsApp ile Siparişi Gönder” butonuna basmanız yeterli. Dilerseniz 0554 026 05 42 numaralı WhatsApp hattımıza doğrudan da yazabilirsiniz.</p></details>
         <details class="qa"><summary>Adrese teslim yapıyor musunuz?</summary><p>Sipariş verirken “Adrese teslim” seçeneğini işaretleyip adresinizi yazabilirsiniz. “Konumumu bul ve ekle” butonuyla konumunuzu siparişe ekleyebilirsiniz. Adrese teslim yalnızca Kepez ilçesi içinde yapılır; teslimat süresi WhatsApp üzerinden teyit edilir. İsterseniz “Gel-al” seçeneğiyle siparişinizi mağazadan teslim alabilirsiniz.</p></details>
         <details class="qa"><summary>Hangi ürünleri sipariş edebilirim?</summary><p>Meşrubat, su, soda, buz, atıştırmalık, kuruyemiş, meze ve şarküteri ürünleri, dondurma, kahvaltılık ve günlük ihtiyaç ürünlerini sipariş edebilirsiniz. Listede olmayan ürünleri sipariş formundaki not alanına yazabilirsiniz. Yasal düzenlemeler gereği alkollü içki ve tütün ürünleri için internet, WhatsApp veya telefon üzerinden sipariş alınmamaktadır.</p></details>
-        <details class="qa"><summary>Minimum sipariş tutarı ne kadar?</summary><p>Minimum sipariş tutarımız 500 TL'dir.</p></details>
+        <details class="qa"><summary>Minimum sipariş tutarı ne kadar?</summary><p>Minimum sipariş tutarımız 1000 TL'dir.</p></details>
         <details class="qa"><summary>Hangi ödeme yöntemlerini kabul ediyorsunuz?</summary><p>Nakit, kredi / banka kartı veya havale / EFT ile ödeme yapabilirsiniz. Ödeme şeklini sipariş formunda seçmeniz yeterli.</p></details>
       </div>
     </div>
@@ -783,7 +783,7 @@
 </a>
 
 <div class="mbar" id="mbar">
-  <div><b id="mbar-count">0 ürün</b><small>Min. sipariş 500 TL</small></div>
+  <div><b id="mbar-count">0 ürün</b><small>Min. sipariş 1000 TL</small></div>
   <a class="btn btn-wa" href="#cart">Siparişi Tamamla</a>
 </div>
 
@@ -801,7 +801,7 @@
 const CONFIG = {
   whatsapp: "905540260542",          // ülke kodu ile, boşluksuz
   greeting: "Merhaba Taşlı Tekel, sipariş vermek istiyorum.",
-  minOrder: 500,                     // TL – minimum sipariş tutarı
+  minOrder: 1000,                    // TL – minimum sipariş tutarı
   minOrderOnlyDelivery: false,       // true: sadece adrese teslimde sorulur
   // Kabul edilen ödeme şekilleri [ikon, ad]
   payments: [["💵","Nakit"],["💳","Kredi / Banka Kartı"],["🏦","Havale / EFT"]],
