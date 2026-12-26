@@ -37,6 +37,8 @@ Sitedeki teknik SEO hazır. Sıralamayı asıl belirleyen adımlar ise işletme 
 - `CONFIG.payments`: kabul edilen ödeme şekilleri.
 - `CONFIG.districts`: adrese teslim yapılan ilçeler (şu an yalnızca Kepez). Başka ilçe eklenecekse mahalle listesi de `MAHALLE` içine eklenmelidir.
 - `CATALOG`: sipariş listesindeki ürünler.
+  "Ürünlerimiz" bölümü ziyaretçide bu listeden otomatik oluşur; `index.html` içindeki yazılı kopyası
+  (`<div id="prods">`) arama motorları içindir, `CATALOG` değişince o da güncellenmelidir.
 
 Sayfadaki "Sık Sorulan Sorular" bölümü ve `<head>` içindeki JSON-LD de minimum tutar ve ödeme
 şekillerini yazar; ayarları değiştirirseniz bu metinleri de güncelleyin.

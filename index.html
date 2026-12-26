@@ -448,6 +448,17 @@
   .check input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--accent)}
   .check b{color:var(--accent-2)}
 
+  .prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .prod{display:flex;flex-direction:column;padding:22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+  .prod h3{font-size:1.12rem;line-height:1.25;margin-bottom:12px}
+  .prod ul{list-style:none;color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  .prod li{padding:2px 0}
+  .prod li small{color:var(--faint);font-size:.82rem}
+  .prod a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.92rem;color:var(--accent-2)}
+  @media (hover:hover){.prod a:hover{text-decoration:underline}}
+  @media (max-width:980px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.prods{grid-template-columns:minmax(0,1fr);gap:12px}.prod{padding:20px}.prod ul{margin-bottom:6px}.prod li{display:inline}.prod li:not(:last-child)::after{content:", "}}
+
   .mahs{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px}
   .mahs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:600}
   .mahs summary::-webkit-details-marker{display:none}
@@ -646,6 +657,18 @@
           <p class="hint">Mesaj WhatsApp'ta hazır açılır, siz göndere basınca bize ulaşır.</p>
         </aside>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== ÜRÜNLER ===== (liste CATALOG'dan üretilir; HTML'deki kopya arama motorları içindir) -->
+  <section id="urunler" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Ürünlerimiz</span>
+        <h2>Taşlı Tekel'de neler var?</h2>
+        <p>Kültür Mahallesi'ndeki mağazamızdan gel-al yapabileceğiniz veya Kepez içinde adresinize isteyebileceğiniz ürünler. Marka ve stok bilgisi WhatsApp üzerinden teyit edilir.</p>
+      </div>
+      <div class="prods" id="prods"><div class="prod"><h3>Meşrubat</h3><ul><li>Kola <small>(330 ml kutu / 1 L / 2,5 L)</small></li><li>Şekersiz kola <small>(1 L)</small></li><li>Gazoz <small>(1 L)</small></li><li>Portakallı gazoz <small>(1 L)</small></li><li>Limonlu gazoz <small>(1 L)</small></li><li>Soğuk çay <small>(330 ml / 1,5 L)</small></li><li>Meyve suyu <small>(200 ml / 1 L)</small></li><li>Enerji içeceği <small>(250 ml / 500 ml)</small></li><li>Tonik <small>(250 ml)</small></li><li>Ayran <small>(300 ml / 1 L)</small></li><li>Şalgam <small>(1 L)</small></li><li>Limonata <small>(1 L)</small></li></ul><a href="#siparis" data-i="0">Meşrubat seç →</a></div><div class="prod"><h3>Su · Soda · Buz</h3><ul><li>Su <small>(0,5 L / 1,5 L / 5 L)</small></li><li>Damacana su <small>(19 L)</small></li><li>Sade soda <small>(200 ml / 6'lı)</small></li><li>Meyveli soda <small>(200 ml)</small></li><li>Buz torbası <small>(Küçük / Büyük)</small></li><li>Kalıp buz</li></ul><a href="#siparis" data-i="1">Su · Soda · Buz seç →</a></div><div class="prod"><h3>Atıştırmalık</h3><ul><li>Patates cipsi <small>(Büyük boy / Parti boy)</small></li><li>Mısır cipsi</li><li>Patlamış mısır</li><li>Kraker</li><li>Çubuk kraker</li><li>Bisküvi</li><li>Gofret</li><li>Çikolata <small>(Tablet / Bar)</small></li><li>Kek</li><li>Sakız</li><li>Şekerleme</li></ul><a href="#siparis" data-i="2">Atıştırmalık seç →</a></div><div class="prod"><h3>Kuruyemiş</h3><ul><li>Karışık kuruyemiş</li><li>Lüks karışık kuruyemiş</li><li>Kavrulmuş fıstık</li><li>Antep fıstığı</li><li>Fındık</li><li>Badem</li><li>Kaju</li><li>Ay çekirdeği</li><li>Kabak çekirdeği</li><li>Leblebi</li></ul><a href="#siparis" data-i="3">Kuruyemiş seç →</a></div><div class="prod"><h3>Meze &amp; Şarküteri</h3><ul><li>Beyaz peynir</li><li>Kaşar peyniri</li><li>Tulum peyniri</li><li>Yeşil zeytin</li><li>Siyah zeytin</li><li>Haydari</li><li>Acılı ezme</li><li>Humus</li><li>Hazır meze <small>(Çeşit)</small></li><li>Turşu</li><li>Sucuk</li><li>Salam</li><li>Sosis</li></ul><a href="#siparis" data-i="4">Meze &amp; Şarküteri seç →</a></div><div class="prod"><h3>Dondurma</h3><ul><li>Çubuk dondurma</li><li>Külah dondurma</li><li>Kap dondurma <small>(Aile boy)</small></li><li>Bardak dondurma</li></ul><a href="#siparis" data-i="5">Dondurma seç →</a></div><div class="prod"><h3>Kahvaltılık &amp; Market</h3><ul><li>Ekmek</li><li>Süt <small>(1 L)</small></li><li>Yumurta <small>(10'lu)</small></li><li>Tereyağı</li><li>Bal</li><li>Reçel</li><li>Çay <small>(1 kg)</small></li><li>Hazır kahve <small>(Paket)</small></li><li>Şeker</li><li>Makarna</li><li>Hazır çorba</li></ul><a href="#siparis" data-i="6">Kahvaltılık &amp; Market seç →</a></div><div class="prod"><h3>Günlük İhtiyaç</h3><ul><li>Peçete</li><li>Kağıt havlu</li><li>Tuvalet kağıdı</li><li>Islak mendil</li><li>Plastik / kağıt bardak</li><li>Plastik tabak</li><li>Plastik çatal-kaşık</li><li>Çöp torbası</li><li>Çakmak</li><li>Kibrit</li><li>Pil <small>(AA / AAA)</small></li><li>Mangal kömürü</li><li>Tutuşturucu</li><li>Alüminyum folyo</li></ul><a href="#siparis" data-i="7">Günlük İhtiyaç seç →</a></div></div>
     </div>
   </section>
 
@@ -921,6 +944,16 @@ function jumpToList(){
   const y=$("#order-left").getBoundingClientRect().top+scrollY-parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hh"))-8;
   if(scrollY>y) scrollTo({top:y,behavior:"smooth"});
 }
+
+/* "Ürünlerimiz" bölümü: aynı adlı ürünlerin boyları tek satırda toplanır */
+$("#prods").innerHTML = CATALOG.map((c,i)=>{
+  const g=new Map(); c.items.forEach(([n,s])=>g.set(n,[...(g.get(n)||[]),s].filter(Boolean)));
+  return `<div class="prod"><h3>${esc(c.cat)}</h3><ul>${[...g].map(([n,v])=>`<li>${esc(n)}${v.length?` <small>(${esc(v.join(" / "))})</small>`:""}</li>`).join("")}</ul><a href="#siparis" data-i="${i}">${esc(c.cat)} seç →</a></div>`}).join("");
+$("#prods").addEventListener("click",e=>{
+  const a=e.target.closest("a[data-i]"); if(!a) return;
+  active=+a.dataset.i; query=""; $("#q").value=""; $("#search-box").classList.remove("has");
+  renderTabs(); renderItems();
+});
 
 $("#tabs").addEventListener("click",e=>{
   const b=e.target.closest(".tab"); if(!b) return;
